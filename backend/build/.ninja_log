@@ -1,0 +1,17 @@
+# ninja log v7
+37	1032	8181710250231331	CMakeFiles/HotelManagementSystem.dir/src/Customer.cpp.obj	d4592238ade548d9
+15	1036	8181710250011530	CMakeFiles/HotelManagementSystem.dir/src/HotelEntity.cpp.obj	3f5d8fbc1fe67855
+59	1038	8181710250455019	CMakeFiles/HotelManagementSystem.dir/src/Invoice.cpp.obj	8b0b233b346bef4b
+71	1040	8181710250618191	CMakeFiles/HotelManagementSystem.dir/src/BookingCollection.cpp.obj	a3218a2761e9ae61
+25	1047	8181710250117583	CMakeFiles/HotelManagementSystem.dir/src/Room.cpp.obj	4b9787f4900967f0
+48	1096	8181710250285302	CMakeFiles/HotelManagementSystem.dir/src/Booking.cpp.obj	1e0e47772a7c1c2f
+127	3177	8182561220386042	CMakeFiles/HotelManagementSystem.dir/src/HotelManager.cpp.obj	21e8f6220f1841e5
+6	446	8181776598951725	CMakeFiles/HotelManagementSystem.dir/src/main.cpp.obj	58002ee5b361ecbb
+3179	4105	8182561250994117	HotelManagementSystem.exe	41921f12c4622786
+2	466	8191322885649934	build.ninja	bbfccc9eb937743c
+2	466	8191322885526306	C:/Users/laptech/OneDrive/Desktop/HotelManagementSystem/backend/build/cmake_install.cmake	bbfccc9eb937743c
+20	707	8181740303992679	CMakeFiles/HotelManagementSystem.dir/src/Database.cpp.obj	77a67e3c637dd19e
+58	1162	8191322885649934	build.ninja	bbfccc9eb937743c
+58	1162	8191322885649934	C:/Users/laptech/OneDrive/Desktop/HotelManagementSystem/backend/build/cmake_install.cmake	bbfccc9eb937743c
+25	12074	8191322886566300	CMakeFiles/HotelManagementSystem.dir/src/main.cpp.obj	58002ee5b361ecbb
+12082	12971	8191323007206484	HotelManagementSystem.exe	adbd62a7b8e9957a

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Hotel Grande</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h2>Hotel Grande</h2>
+            <span>STAY BETTER. FEEL GREATER.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="index.html#facilities">Facilities</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+
+    </header>
+
+
+    <!-- LOGIN SECTION -->
+    <section class="auth-section">
+
+        <div class="auth-container">
+
+            <div class="auth-heading">
+                <span>WELCOME BACK</span>
+                <h1>Login to Your Account</h1>
+                <p>Access your Hotel Grande account.</p>
+            </div>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password"
+                            placeholder="Enter your password" required>
+
+                        <button type="button" class="password-toggle"
+                            data-target="login-password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Login
+                </button>
+
+                <p id="login-message"></p>
+
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Hotel Grande</h2>
+        <p>Experience comfort. Discover luxury.</p>
+        <p>© 2026 Hotel Grande. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

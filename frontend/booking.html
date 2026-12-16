@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Your Stay | Hotel Grande</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h2>Hotel Grande</h2>
+            <span>STAY BETTER. FEEL GREATER.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="index.html#facilities">Facilities</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+
+    </header>
+
+
+    <!-- PAGE HEADING -->
+    <section class="rooms-page-heading">
+
+        <span>RESERVE YOUR EXPERIENCE</span>
+
+        <h1>Book Your Stay</h1>
+
+        <p>Complete your reservation and get ready for an unforgettable experience.</p>
+
+    </section>
+
+
+    <!-- BOOKING FORM -->
+    <section class="booking-section">
+
+        <div class="booking-container">
+
+            <div class="booking-heading">
+                <h2>Reservation Details</h2>
+                <p>Please fill in your information below.</p>
+            </div>
+
+            <form id="booking-form">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room-type">Select Room</label>
+
+                        <select id="room-type" required>
+                            <option value="">Choose a room</option>
+                            <option value="Deluxe Room">Deluxe Room - PKR 5,000/night</option>
+                            <option value="Comfort Guest Room">Comfort Guest Room - PKR 4,000/night</option>
+                            <option value="Premium Suite">Premium Suite - PKR 7,000/night</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="check-in">Check-in Date</label>
+                        <input type="date" id="check-in" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="check-out">Check-out Date</label>
+                        <input type="date" id="check-out" required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+
+                    <select id="guests" required>
+                        <option value="">Select guests</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="requests">Special Requests (Optional)</label>
+
+                    <textarea id="requests" rows="4"
+                        placeholder="Any special requirements?"></textarea>
+                </div>
+
+
+                <div class="booking-submit">
+                    <button type="submit">Confirm Booking</button>
+                </div>
+
+                <p id="booking-message"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Hotel Grande</h2>
+
+        <p>Experience comfort. Discover luxury.</p>
+
+        <p>© 2026 Hotel Grande. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

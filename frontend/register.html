@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Hotel Grande</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h2>Hotel Grande</h2>
+            <span>STAY BETTER. FEEL GREATER.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="index.html#facilities">Facilities</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+
+    </header>
+
+
+    <!-- REGISTER SECTION -->
+    <section class="auth-section">
+
+        <div class="auth-container">
+
+            <div class="auth-heading">
+                <span>JOIN HOTEL GRANDE</span>
+                <h1>Create Your Account</h1>
+                <p>Register to enjoy a better booking experience.</p>
+            </div>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-phone">Phone Number</label>
+                    <input type="tel" id="register-phone"
+                        placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="register-password"
+                            placeholder="Create a password" required minlength="6">
+
+                        <button type="button" class="password-toggle"
+                            data-target="register-password">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm-password"
+                            placeholder="Confirm your password" required>
+
+                        <button type="button" class="password-toggle"
+                            data-target="confirm-password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+                <p id="register-message"></p>
+
+            </form>
+
+            <div class="auth-footer">
+                Already have an account?
+                <a href="login.html">Login Here</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Hotel Grande</h2>
+        <p>Experience comfort. Discover luxury.</p>
+        <p>© 2026 Hotel Grande. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

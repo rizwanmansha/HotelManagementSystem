@@ -1,0 +1,1382 @@
+/* LIGHT MODE - CREAM & GOLD */
+:root {
+    --bg-color: #faf8f3;
+    --section-bg: #ffffff;
+    --text-color: #333333;
+    --heading-color: #2c2925;
+    --card-bg: #ffffff;
+    --navbar-bg: #f5f1e8;
+    --accent-color: #b08d57;
+    --border-color: #e5dfd3;
+}
+
+/* DARK MODE - BLACK & GOLD */
+[data-theme="dark"] {
+    --bg-color: #151515;
+    --section-bg: #202020;
+    --text-color: #dddddd;
+    --heading-color: #ffffff;
+    --card-bg: #252525;
+    --navbar-bg: #181818;
+    --accent-color: #d4af6a;
+    --border-color: #383838;
+}
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf7f2;
+    color: #292522;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fffdf9;
+}
+
+.logo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #79583e;
+}
+
+.logo span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8d8175;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #403a34;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #a7794e;
+}
+
+.nav-button {
+    text-decoration: none;
+    background-color: #292522;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background-color: #a7794e;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 570px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 17, 14, 0.68),
+            rgba(20, 17, 14, 0.12)
+        ),
+        url('../images/hero/hotel-exterior.jpg');
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+}
+
+.hero-content {
+    max-width: 600px;
+    color: white;
+}
+
+.hero-tag {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 57px;
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #e8cba9;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 470px;
+    color: #f0e9e1;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background-color: #b58b63;
+    color: white;
+}
+
+.primary-button:hover {
+    background-color: #96704c;
+}
+
+.secondary-button {
+    border: 1px solid white;
+    color: white;
+}
+
+.secondary-button:hover {
+    background-color: white;
+    color: #292522;
+}
+
+
+/* =========================
+   FACILITY HIGHLIGHTS
+========================= */
+
+.highlights {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 5%;
+    background-color: #fffdf9;
+    gap: 100px;
+    border-bottom: 1px solid #eee5db;
+}
+
+.highlight {
+    text-align: center;
+}
+
+.highlight h3 {
+    font-size: 27px;
+    color: #a7794e;
+    margin-bottom: 8px;
+}
+
+.highlight p {
+    font-size: 13px;
+    color: #554c43;
+}
+
+
+/* =========================
+   ROOMS SECTION
+========================= */
+
+.rooms-section {
+    padding: 90px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #a7794e;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #81776e;
+}
+
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.room-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.room-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: 22px;
+}
+
+.room-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.room-info p {
+    font-size: 13px;
+    color: #81776e;
+    margin-bottom: 18px;
+}
+
+.room-info a {
+    text-decoration: none;
+    color: #a7794e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    padding: 85px 10%;
+    background-color: #eee5da;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.about-content span {
+    color: #a7794e;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    margin: 15px 0;
+}
+
+.about-content p {
+    font-size: 14px;
+    line-height: 2;
+    color: #665c52;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background-color: #292522;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 12px;
+    color: #e8cba9;
+}
+
+footer p {
+    font-size: 12px;
+    color: #c9beb2;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .highlights {
+        gap: 35px;
+        flex-wrap: wrap;
+    }
+
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .highlights {
+        gap: 30px;
+    }
+
+    .highlight {
+        width: 40%;
+    }
+
+    .rooms-section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content h2 {
+        font-size: 29px;
+    }
+
+}
+/* ROOM PRICES */
+
+.room-price {
+    border-top: 1px solid #eee5db;
+    padding-top: 15px;
+    margin-bottom: 18px;
+}
+
+.room-price h4 {
+    color: #98704c;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.room-price span {
+    color: #95897d;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* ROOM ACTION BUTTONS */
+
+.room-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.room-actions a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.room-actions > a:first-child {
+    color: #98704c;
+}
+
+.room-actions .book-room {
+    background-color: #292522;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.room-actions .book-room:hover {
+    background-color: #a7794e;
+}
+/* =========================
+   FACILITIES SECTION
+========================= */
+
+.facilities-section {
+    padding: 90px 7%;
+    background-color: #fffdf9;
+}
+
+.facilities-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.facility-card {
+    background-color: #faf7f2;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.facility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.10);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.facility-info {
+    padding: 20px;
+}
+
+.facility-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #40372f;
+}
+
+.facility-info p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #81776e;
+}
+
+
+/* FACILITIES RESPONSIVE */
+
+@media (max-width: 900px) {
+    .facilities-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .facilities-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* THEME TOGGLE BUTTON */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c5a46d;
+    border-radius: 50%;
+    background: #f5efe4;
+    color: #333;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: #c5a46d;
+    transform: rotate(20deg);
+}
+/* APPLY THEME COLORS */
+
+/* Main Website */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--navbar-bg);
+    transition: 0.3s ease;
+}
+
+/* Section Backgrounds */
+.facilities-section,
+.rooms-section {
+    background-color: var(--section-bg);
+    transition: 0.3s ease;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: var(--heading-color);
+}
+
+/* Paragraphs */
+p {
+    color: var(--text-color);
+}
+
+/* Room Cards */
+.room-card,
+.facility-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    transition: 0.3s ease;
+}
+
+/* Card Text */
+.room-info,
+.facility-info {
+    background-color: var(--card-bg);
+}
+
+/* About Section */
+.about-section {
+    background-color: var(--section-bg);
+}
+
+/* Footer */
+footer {
+    background-color: var(--navbar-bg);
+    color: var(--text-color);
+}
+
+/* Dark Mode Hero Overlay */
+[data-theme="dark"] .hero::before {
+    background: rgba(0, 0, 0, 0.65);
+}
+/* NAVBAR THEME */
+.navbar nav a {
+    color: var(--text-color);
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--accent-color);
+}
+
+/* SECTION HEADINGS */
+.section-heading h2,
+.about-content h2 {
+    color: var(--heading-color);
+}
+
+.section-heading span,
+.about-content span {
+    color: var(--accent-color);
+}
+
+/* HERO TEXT */
+.hero h1,
+.hero h1 span,
+.hero p,
+.hero-tag {
+    color: #ffffff;
+}
+
+/* ROOM DETAILS */
+.room-info h3 {
+    color: var(--heading-color);
+}
+
+.room-price h4 {
+    color: var(--accent-color);
+}
+
+.room-actions a {
+    color: var(--accent-color);
+}
+
+/* FOOTER */
+footer h2 {
+    color: var(--accent-color);
+}
+
+/* SMOOTH TRANSITIONS */
+.navbar,
+.room-card,
+.facility-card,
+.about-section,
+footer {
+    transition: all 0.3s ease;
+}
+/* DARK MODE - FACILITIES TEXT VISIBILITY */
+
+[data-theme="dark"] .facility-info h3 {
+    color: #f5f5f5;
+}
+
+[data-theme="dark"] .facility-info p {
+    color: #d0d0d0;
+}
+
+/* DARK MODE - ROOM TEXT VISIBILITY */
+
+[data-theme="dark"] .room-info h3 {
+    color: #f5f5f5;
+}
+
+[data-theme="dark"] .room-info p {
+    color: #d0d0d0;
+}
+/* ROOMS PAGE HEADING */
+
+.rooms-page-heading {
+    text-align: center;
+    padding: 90px 20px 55px;
+    background-color: var(--section-bg);
+}
+
+.rooms-page-heading span {
+    color: var(--accent-color);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.rooms-page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin: 15px 0;
+    color: var(--heading-color);
+}
+
+.rooms-page-heading p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+@media (max-width: 600px) {
+    .rooms-page-heading h1 {
+        font-size: 34px;
+    }
+
+    .rooms-page-heading {
+        padding: 65px 20px 40px;
+    }
+}
+/* ROOM DETAILS PAGE */
+
+.details-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 70px 8%;
+    background-color: var(--bg-color);
+    align-items: center;
+}
+
+.details-image img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.details-tag {
+    color: var(--accent-color);
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.details-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 15px 0;
+    color: var(--heading-color);
+}
+
+.details-price {
+    color: var(--accent-color);
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.details-price span {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.details-content p {
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.details-content h3 {
+    margin-bottom: 18px;
+    color: var(--heading-color);
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+    color: var(--text-color);
+}
+
+.amenities-grid div {
+    background: var(--card-bg);
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.room-specifications {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.room-specifications div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.room-specifications strong {
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+.room-specifications span {
+    color: var(--text-color);
+    font-size: 11px;
+}
+
+.details-book-button {
+    display: inline-block;
+    background: var(--accent-color);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.details-book-button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .details-section {
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+    }
+
+    .details-image img {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .amenities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .room-specifications {
+        flex-wrap: wrap;
+    }
+
+    .details-content h2 {
+        font-size: 30px;
+    }
+
+}
+/* BOOKING PAGE */
+
+.booking-section {
+    padding: 60px 20px 90px;
+    background: var(--bg-color);
+}
+
+.booking-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.booking-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--heading-color);
+    font-size: 30px;
+}
+
+.booking-heading p {
+    color: var(--text-color);
+    margin-top: 8px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--heading-color);
+    margin-bottom: 9px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.booking-submit {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.booking-submit button {
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+}
+
+.booking-submit button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+#booking-message {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .booking-container {
+        padding: 25px 18px;
+    }
+
+    .booking-heading h2 {
+        font-size: 25px;
+    }
+
+}
+/* LOGIN AND REGISTER PAGES */
+
+.auth-section {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: var(--bg-color);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auth-heading span {
+    color: var(--accent-color);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.auth-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--heading-color);
+    margin: 12px 0;
+}
+
+.auth-heading p {
+    color: var(--text-color);
+    font-size: 13px;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-footer {
+    text-align: center;
+    color: var(--text-color);
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.auth-footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#login-message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+/* LOGIN AND REGISTER NAVBAR BUTTONS */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.login-link,
+.register-link {
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.login-link {
+    color: var(--text-color);
+}
+
+.login-link:hover {
+    color: var(--accent-color);
+}
+
+.register-link {
+    background: var(--accent-color);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 5px;
+}
+
+.register-link:hover {
+    opacity: 0.8;
+}
+/* ===================================
+   MY BOOKINGS PAGE
+=================================== */
+
+.my-bookings-section {
+    min-height: 75vh;
+    padding: 70px 8%;
+    background: var(--bg-color);
+}
+
+.my-bookings-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.my-bookings-heading h1 {
+    font-size: 38px;
+    color: var(--heading-color);
+    margin-bottom: 10px;
+}
+
+.my-bookings-heading p {
+    color: var(--text-color);
+}
+
+.welcome-message {
+    text-align: center;
+    color: var(--accent-color);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.bookings-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.booking-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.booking-card h3 {
+    color: var(--heading-color);
+    margin-bottom: 15px;
+}
+
+.booking-card p {
+    color: var(--text-color);
+    margin: 9px 0;
+}
+
+.booking-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.no-bookings {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    color: var(--text-color);
+}
+
+.booking-card strong {
+    color: var(--accent-color);
+}
+
+@media (max-width: 600px) {
+    .my-bookings-section {
+        padding: 45px 5%;
+    }
+
+    .my-bookings-heading h1 {
+        font-size: 29px;
+    }
+
+    .booking-card {
+        padding: 18px;
+    }
+}
+/* ===================================
+   ADMIN DASHBOARD
+=================================== */
+
+.admin-section {
+    min-height: 80vh;
+    padding: 60px 6%;
+    background: var(--bg-color);
+}
+
+.admin-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.admin-heading h1 {
+    font-size: 38px;
+    color: var(--heading-color);
+    margin-bottom: 10px;
+}
+
+.admin-heading p {
+    color: var(--text-color);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 55px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 28px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.stat-card h3 {
+    color: var(--text-color);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    color: var(--accent-color);
+    font-size: 28px;
+}
+
+.admin-reservations {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.admin-reservations h2 {
+    color: var(--heading-color);
+    margin-bottom: 25px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 13px;
+}
+
+.admin-table th {
+    background: var(--navbar-bg);
+    color: var(--heading-color);
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background: var(--navbar-bg);
+}
+
+.admin-table select {
+    padding: 7px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+.admin-table button {
+    padding: 7px 12px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-table button:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-section {
+        padding: 40px 5%;
+    }
+
+    .admin-reservations {
+        padding: 18px;
+    }
+}
+/* BACK TO ALL ROOMS BUTTON */
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    margin-left: 12px;
+    padding: 12px 22px;
+
+    text-decoration: none;
+    color: var(--accent-color);
+
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-2px);
+}

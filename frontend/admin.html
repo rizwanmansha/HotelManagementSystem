@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hotel Grande</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="logo">Hotel <span>Grande</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="admin.html">Dashboard</a>
+    </nav>
+
+    <button id="theme-toggle" class="theme-toggle">
+        🌙
+    </button>
+
+</header>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<section class="admin-section">
+
+    <div class="admin-heading">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your hotel reservations and customers.</p>
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <h2 id="total-bookings">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Customers</h3>
+            <h2 id="total-customers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Revenue</h3>
+            <h2 id="total-revenue">PKR 0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Bookings</h3>
+            <h2 id="pending-bookings">0</h2>
+        </div>
+
+    </div>
+
+
+    <!-- RESERVATIONS -->
+
+    <div class="admin-reservations">
+
+        <h2>All Reservations</h2>
+
+        <div class="table-container">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-bookings-table">
+
+                    <tr>
+                        <td colspan="8">Loading bookings...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+    <p>© 2026 Hotel Grande. All Rights Reserved.</p>
+</footer>
+
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
