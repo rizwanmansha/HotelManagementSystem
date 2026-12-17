@@ -1,3 +1,0 @@
-C:/Users/laptech/OneDrive/Desktop/HotelManagementSystem/backend/build/CMakeFiles/HotelManagementSystem.dir
-C:/Users/laptech/OneDrive/Desktop/HotelManagementSystem/backend/build/CMakeFiles/edit_cache.dir
-C:/Users/laptech/OneDrive/Desktop/HotelManagementSystem/backend/build/CMakeFiles/rebuild_cache.dir
