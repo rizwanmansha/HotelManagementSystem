@@ -27,3 +27,9 @@ Makefile
 # OS files
 .DS_Store
 Thumbs.db
+
+# SQLite Database and Recovery Files
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/recovery.sql

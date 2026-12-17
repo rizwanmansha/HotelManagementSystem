@@ -23,8 +23,12 @@ target_include_directories(HotelManagementSystem PRIVATE include)
 
 # SQLite Integration
 find_package(SQLite3 REQUIRED)
+find_package(OpenSSL REQUIRED)
 
-target_link_libraries(HotelManagementSystem PRIVATE SQLite3::SQLite3)
+target_link_libraries(HotelManagementSystem PRIVATE
+    SQLite3::SQLite3
+    OpenSSL::Crypto
+)
 
 # Windows Socket Library
 if(WIN32)
