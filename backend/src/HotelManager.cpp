@@ -1,4 +1,8 @@
 #include "HotelManager.h"
+#include "HotelManager.h"
+#include <stdexcept>
+#include <string>
+#include <iostream>
 
 #include <stdexcept>
 #include <string>
@@ -529,12 +533,27 @@ bool HotelManager::createBooking(const Booking& booking)
     {
         return false;
     }
+    std::cout << "DEBUG: Customer ID = "
+          << booking.getCustomerId() << std::endl;
 
+std::cout << "DEBUG: Room ID = "
+          << booking.getRoomId() << std::endl;
+
+std::cout << "DEBUG: Room Found = "
+          << (room != nullptr) << std::endl;
+
+std::cout << "DEBUG: Room Available = "
+          << (room != nullptr && room->isAvailable())
+          << std::endl;
+
+std::cout << "DEBUG: Customer Found = "
+          << (findCustomer(booking.getCustomerId()) != nullptr)
+          << std::endl;
     if (room == nullptr || !room->isAvailable())
     {
         return false;
     }
-
+    
     if (findCustomer(booking.getCustomerId()) == nullptr)
     {
         return false;
@@ -666,7 +685,15 @@ bool HotelManager::cancelBooking(int bookingId)
 
         // Commit transaction
         database.execute("COMMIT;");
+        // Update room availability in memory
+Room* room = findRoom(booking->getRoomId());
+
+if (room != nullptr)
+{
+    room->setAvailability(true);
+}
     }
+    
     catch (...)
     {
         if (stmt != nullptr)

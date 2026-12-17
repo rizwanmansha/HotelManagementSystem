@@ -1,0 +1,36 @@
+# Build files
+backend/build/
+build/
+cmake-build-*/
+
+# Compiled files
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+*.lib
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite Database and Recovery Files
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/recovery.sql
+database_safety_copy/

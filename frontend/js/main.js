@@ -37,6 +37,7 @@ themeToggle.addEventListener("click", function () {
 
     updateThemeIcon();
 });
+
 // HOTEL GRANDE - BOOKING SYSTEM
 
 const bookingForm = document.getElementById("booking-form");
@@ -45,6 +46,7 @@ if (bookingForm) {
 
     const checkIn = document.getElementById("check-in");
     const checkOut = document.getElementById("check-out");
+    const message = document.getElementById("booking-message");
 
     const today = new Date();
     const todayString = today.toISOString().split("T")[0];
@@ -60,21 +62,30 @@ if (bookingForm) {
         }
     });
 
-    bookingForm.addEventListener("submit", function (event) {
+    // Auto-fill logged-in user's information
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentHotelUser") || "null"
+    );
+
+    if (currentUser) {
+        document.getElementById("full-name").value = currentUser.name || "";
+        document.getElementById("email").value = currentUser.email || "";
+        document.getElementById("phone").value = currentUser.phone || "";
+    }
+
+    bookingForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
-        const name = document.getElementById("full-name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-        const room = document.getElementById("room-type").value;
-        const guests = document.getElementById("guests").value;
-        const requests = document.getElementById("requests").value;
+        if (!currentUser) {
+            message.style.color = "red";
+            message.textContent = "Please login before making a booking.";
+            return;
+        }
 
+        const selectedRoom = document.getElementById("room-type").value;
         const arrival = checkIn.value;
         const departure = checkOut.value;
-
-        const message = document.getElementById("booking-message");
 
         if (departure <= arrival) {
             message.style.color = "red";
@@ -82,59 +93,96 @@ if (bookingForm) {
             return;
         }
 
-        const prices = {
-            "Deluxe Room": 5000,
-            "Comfort Guest Room": 4000,
-            "Premium Suite": 7000
-        };
-
         const nights = Math.round(
             (new Date(departure + "T00:00:00") -
              new Date(arrival + "T00:00:00")) / 86400000
         );
 
-        const totalPrice = prices[room] * nights;
+        try {
 
-        const booking = {
-            id: Date.now(),
-            name,
-            email,
-            phone,
-            room,
-            guests,
-            checkIn: arrival,
-            checkOut: departure,
-            nights,
-            totalPrice,
-            requests,
-            status: "Pending"
-        };
+            // Get available rooms from backend
+            const roomsResponse = await fetch(
+                "http://localhost:8080/api/rooms"
+            );
 
-        const bookings = JSON.parse(
-            localStorage.getItem("hotelBookings") || "[]"
-        );
+            if (!roomsResponse.ok) {
+                throw new Error("Unable to load rooms.");
+            }
 
-        bookings.push(booking);
+            const rooms = await roomsResponse.json();
 
-        localStorage.setItem(
-            "hotelBookings",
-            JSON.stringify(bookings)
-        );
+            // Match selected room with database room type
+            const normalize = value =>
+                value.toLowerCase().replace(/\s*room$/i, "").trim();
 
-        message.style.color = "green";
+            const room = rooms.find(r =>
+                normalize(r.roomType) === normalize(selectedRoom)
+            );
 
-        message.innerHTML = `
-            Booking submitted successfully!<br>
-            Booking ID: ${booking.id}<br>
-            Total Amount: PKR ${totalPrice.toLocaleString()}<br>
-            Status: Pending
-        `;
+            if (!room) {
+                throw new Error(
+                    "This room is not currently registered in the database."
+                );
+            }
 
-        bookingForm.reset();
+            if (!room.available) {
+                throw new Error("This room is currently unavailable.");
+            }
+
+            // Create booking through backend
+            const bookingResponse = await fetch(
+                "http://localhost:8080/api/bookings",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        customerId: currentUser.id,
+                        roomId: room.id,
+                        checkInDate: arrival,
+                        checkOutDate: departure
+                    })
+                }
+            );
+
+            const result = await bookingResponse.json();
+
+            if (!bookingResponse.ok || !result.success) {
+                throw new Error(
+            JSON.stringify(result)
+            );
+            }
+
+            const totalPrice = room.pricePerNight * nights;
+
+            message.style.color = "green";
+
+            message.innerHTML = `
+                Booking submitted successfully!<br>
+                Booking ID: ${result.bookingId}<br>
+                Total Amount: PKR ${totalPrice.toLocaleString()}<br>
+                Status: Confirmed
+            `;
+
+            bookingForm.reset();
+
+            // Keep logged-in user's information filled
+            document.getElementById("full-name").value = currentUser.name || "";
+            document.getElementById("email").value = currentUser.email || "";
+            document.getElementById("phone").value = currentUser.phone || "";
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+        }
 
     });
 
 }
+
 // ===================================
 // SHOW / HIDE PASSWORD
 // ===================================
@@ -156,13 +204,13 @@ document.querySelectorAll(".password-toggle").forEach(button => {
 
 
 // ===================================
-// USER REGISTRATION
+// USER REGISTRATION - BACKEND API
 // ===================================
 
 const registerForm = document.getElementById("register-form");
 
 if (registerForm) {
-    registerForm.addEventListener("submit", function (event) {
+    registerForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const name = document.getElementById("register-name").value.trim();
@@ -178,69 +226,87 @@ if (registerForm) {
             return;
         }
 
-        let users = JSON.parse(localStorage.getItem("hotelUsers") || "[]");
+        try {
+            const response = await fetch("http://localhost:8080/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    fullName: name,
+                    email: email,
+                    phone: phone,
+                    password: password
+                })
+            });
 
-        const existingUser = users.find(user => user.email === email);
+            const result = await response.json();
 
-        if (existingUser) {
+            if (!response.ok) {
+                throw new Error(result.message || "Registration failed!");
+            }
+
+            message.style.color = "green";
+            message.textContent = "Registration successful! You can now login.";
+
+            registerForm.reset();
+
+        } catch (error) {
             message.style.color = "red";
-            message.textContent = "This email is already registered!";
-            return;
+            message.textContent = error.message || "Unable to connect to server.";
         }
-
-        const newUser = {
-            name,
-            email,
-            phone,
-            password
-        };
-
-        users.push(newUser);
-
-        localStorage.setItem("hotelUsers", JSON.stringify(users));
-
-        message.style.color = "green";
-        message.textContent = "Registration successful! You can now login.";
-
-        registerForm.reset();
     });
 }
 
-
 // ===================================
-// USER LOGIN
+// USER LOGIN - BACKEND API
 // ===================================
 
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", function (event) {
+    loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const email = document.getElementById("login-email").value.trim().toLowerCase();
         const password = document.getElementById("login-password").value;
         const message = document.getElementById("login-message");
 
-        const users = JSON.parse(localStorage.getItem("hotelUsers") || "[]");
+        try {
+            const response = await fetch("http://localhost:8080/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
 
-        const user = users.find(
-            user => user.email === email && user.password === password
-        );
+            const result = await response.json();
 
-        if (user) {
+            if (!response.ok) {
+                throw new Error(result.message || "Invalid email or password!");
+            }
+
+            const user = result.user;
+
             localStorage.setItem("currentHotelUser", JSON.stringify({
-                name: user.name,
+                id: user.id,
+                name: user.fullName,
                 email: user.email,
                 phone: user.phone
             }));
+
             updateNavbarAuth();
 
             message.style.color = "green";
-            message.textContent = "Login successful! Welcome, " + user.name + ".";
+            message.textContent = "Login successful! Welcome, " + user.fullName + ".";
 
-        } else {
+        } catch (error) {
             message.style.color = "red";
-            message.textContent = "Invalid email or password!";
+            message.textContent = error.message || "Unable to connect to server.";
         }
     });
 }

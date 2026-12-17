@@ -33,3 +33,4 @@ database/*.db
 database/*.sqlite
 database/*.sqlite3
 database/recovery.sql
+database_safety_copy/

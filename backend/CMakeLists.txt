@@ -16,6 +16,7 @@ add_executable(HotelManagementSystem
     src/BookingCollection.cpp
     src/HotelManager.cpp
     src/Database.cpp
+    src/PasswordUtils.cpp
 
 )
 

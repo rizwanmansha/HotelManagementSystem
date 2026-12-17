@@ -95,7 +95,18 @@ void Database::createTables()
         "FOREIGN KEY (roomId) REFERENCES Rooms(id)"
         ");"
     );
-
+        // Users Table
+    execute(
+        "CREATE TABLE IF NOT EXISTS Users ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        "fullName TEXT NOT NULL,"
+        "email TEXT UNIQUE NOT NULL,"
+        "phone TEXT NOT NULL,"
+        "passwordHash TEXT NOT NULL,"
+        "passwordSalt TEXT NOT NULL,"
+        "createdAt TEXT DEFAULT CURRENT_TIMESTAMP"
+        ");"
+    );
     // Invoices Table
     execute(
         "CREATE TABLE IF NOT EXISTS Invoices ("
